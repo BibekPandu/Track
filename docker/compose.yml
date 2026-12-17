@@ -1,0 +1,25 @@
+# Local development database only. Never use these credentials anywhere else.
+# Start: npm run db:up   Stop: npm run db:down   (from the repo root)
+name: track
+
+services:
+  postgres:
+    container_name: track-postgres
+    image: postgres:19-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: track
+      POSTGRES_PASSWORD: track
+      POSTGRES_DB: track
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432" # 5432 is taken by doodle-dough's database
+    volumes:
+      - track_postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U track -d track"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  track_postgres_data:
