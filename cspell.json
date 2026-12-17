@@ -8,7 +8,7 @@
     "**/node_modules/**",
     "**/dist/**",
     "**/.next/**",
-    "**/.turbo/**",
+    
     "**/src/generated/**",
     "**/prisma/migrations/**",
     "package-lock.json"
