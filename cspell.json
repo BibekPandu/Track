@@ -1,0 +1,29 @@
+{
+  "$schema": "https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json",
+  "version": "0.2",
+  "language": "en-US",
+  "files": ["**/*.md"],
+  "ignorePaths": [
+    "doodle-dough/**",
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/.next/**",
+    "**/.turbo/**",
+    "**/src/generated/**",
+    "**/prisma/migrations/**",
+    "package-lock.json"
+  ],
+  "words": [
+    "bullmq",
+    "bursty",
+    "dbgenerated",
+    "frameguard",
+    "hsts",
+    "oneline",
+    "pgbouncer",
+    "pooler",
+    "timestamptz",
+    "unvalidated",
+    "uuidv"
+  ]
+}
