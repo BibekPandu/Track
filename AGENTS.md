@@ -1,59 +1,66 @@
 # AGENTS.md: Track monorepo
 
-Rules for AI coding agents working anywhere in this repository. **MUST** and **NEVER** are hard rules. Each workspace has its own `AGENTS.md` with the detailed rules; read it before working there.
+Rules for AI coding agents working anywhere in this repository. **MUST** and **NEVER** are hard rules. Each app folder has its own `AGENTS.md` with the detailed rules; read it before working there.
 
 ## 0. Working rules
 
 - **Report what was run, with its real output. NEVER report a check that was not run as passed.**
 - Before any work, run `git status` and `git log --oneline -5` and report the real branch and state.
-- Read the workspace's `AGENTS.md` and `package.json` before changing anything in it.
+- Read the app's `AGENTS.md` and `package.json` before changing anything in it.
 - NEVER add a dependency, change a version or switch a tool without saying so and why. Record version changes in `docs/VERSIONS.md`.
-- Keep changes limited to the task and to the workspaces it needs.
+- Keep changes limited to the task and to the apps it needs.
 
 ## 1. Layout
 
-| Path | Package | What | Rules |
-| --- | --- | --- | --- |
-| `apps/api` | `api` | NestJS 12 backend (ESM, Vitest, oxlint), port 3000 | [apps/api/AGENTS.md](apps/api/AGENTS.md) |
-| `apps/dashboard` | `dashboard` | Next.js 16 App Router dashboard (Tailwind 4), port 3001 | [apps/dashboard/AGENTS.md](apps/dashboard/AGENTS.md) |
-| `packages/database` | `@track/database` | Prisma ORM 7 schema, migrations and client for PostgreSQL 19 | [packages/database/AGENTS.md](packages/database/AGENTS.md) |
+```text
+Track/
+├── backend/        NestJS 12 API, port 3000. Prisma schema + migrations in backend/prisma
+├── dashboard/      Next.js 16 dashboard, port 3001
+├── docker/         compose.yml: local PostgreSQL 19 (host port 5433)
+├── docs/           VERSIONS.md
+└── package.json    npm workspaces + scripts that run the apps (no app code here)
+```
 
-- `apps/*` are deployable applications; `packages/*` are shared libraries. A package NEVER imports from an app.
-- The dashboard talks to the API over HTTP only. It NEVER imports `@track/database` or reads the database.
-- Only `packages/database` depends on Prisma. Apps import from `@track/database`.
-- `apps/dashboard/AGENTS.md` contains a block between `nextjs-agent-rules` markers that `next dev` rewrites. Add dashboard rules outside the markers; never edit inside them.
+| Folder | Rules |
+| --- | --- |
+| `backend/` | [backend/AGENTS.md](backend/AGENTS.md), and for any database work [backend/DATABASE.md](backend/DATABASE.md) |
+| `dashboard/` | [dashboard/AGENTS.md](dashboard/AGENTS.md) |
+
+- Each app's own `package.json` lists the packages that app uses. The root `package.json` lists only repo tools (cspell) and the workspace scripts.
+- PostgreSQL runs in Docker; it has no source folder. Its schema and migrations belong to the backend (`backend/prisma`).
+- The dashboard talks to the backend over HTTP only. It NEVER imports backend code or reads the database.
+- A `packages/` folder is added only when real code is shared between apps (as doodle-dough does for `ui` and `api`). Do not create one for a single app's code.
+- `dashboard/AGENTS.md` contains a block between `nextjs-agent-rules` markers that `next dev` rewrites. Add dashboard rules outside the markers; never edit inside them.
 - `doodle-dough/` is a separate reference repository, ignored by git. NEVER modify it or import from it.
 
 ## 2. Tooling
 
-- Package manager: **npm workspaces** (`npm@11.19.1`). NEVER use pnpm, yarn or bun here, and NEVER run `npm install` inside a workspace folder: install from the root with `npm install <pkg> --workspace=<name>`.
-- Task runner: **Turborepo** (`turbo.json`). Run tasks from the root; `turbo` builds `@track/database` (and runs `db:generate`) before the apps.
+- Package manager: **npm workspaces** (`npm@11.19.1`). NEVER use pnpm, yarn or bun here, and NEVER run `npm install` inside an app folder: install from the root with `npm install <pkg> --workspace=backend` (or `dashboard`). One `package-lock.json` and one `node_modules` at the root.
 - Versions: `.nvmrc` / `.node-version` (Node 26.15.0, latest active LTS) and `docs/VERSIONS.md`. Prisma is pinned to exact 7.x versions: `prisma@latest` is the Prisma 8 RC.
 
 ## 3. Commands (repo root)
 
 | Command | Does |
 | --- | --- |
-| `npm install` | Install every workspace |
-| `npm run db:up` / `npm run db:down` | Start / stop local PostgreSQL 19 (Docker, host port 5433) |
-| `npm run dev` | API and dashboard in watch mode |
-| `npm run dev:api`, `npm run dev:dashboard` | One app |
-| `npm run build` | Build everything |
-| `npm run lint`, `npm run typecheck` | oxlint, TypeScript |
-| `npm test`, `npm run test:e2e` | Unit tests; e2e tests (need `npm run db:up`) |
-| `npm run db:generate`, `npm run db:migrate -- --name <change>`, `npm run db:deploy`, `npm run db:studio` | Prisma, in `packages/database` |
+| `npm install` | Install both apps (also generates the Prisma client) |
+| `npm run db:up` / `npm run db:down` | Start / stop local PostgreSQL 19 |
+| `npm run dev:backend` / `npm run dev:dashboard` | Run one app in watch mode (use two terminals for both) |
+| `npm run build` | Build backend, then dashboard |
+| `npm run lint`, `npm run typecheck` | oxlint, TypeScript, both apps |
+| `npm test`, `npm run test:e2e` | Backend unit tests; backend e2e tests (need `npm run db:up`) |
+| `npm run db:generate`, `npm run db:migrate -- --name <change>`, `npm run db:deploy`, `npm run db:studio` | Prisma, run inside `backend/` |
 | `npm run spellcheck` | cspell on all Markdown |
 
 ## 4. Environment
 
-- Each workspace has its own `.env`, created from its `.env.example`: `apps/api/.env` (`DATABASE_URL`, `PORT`), `apps/dashboard/.env.local` (`NEXT_PUBLIC_API_URL`), `packages/database/.env` (`DIRECT_URL` for the Prisma CLI).
+- `backend/.env` (`DATABASE_URL`, `DIRECT_URL`, `PORT`) and `dashboard/.env.local` (`NEXT_PUBLIC_API_URL`), each created from its `.env.example`.
 - NEVER commit a `.env` file. Keep every `.env.example` current when adding a variable.
 - `NEXT_PUBLIC_*` variables are sent to the browser: NEVER put a secret in one.
 
 ## 5. Git
 
 - Branch `main`. Commit only when the user asks; NEVER push, force-push or open a pull request unless the user asks for that specific action.
-- Commit messages: Conventional Commits with a scope: `feat(api): …`, `fix(dashboard): …`, `chore(database): …`, `chore(repo): …`.
+- Commit messages: Conventional Commits with a scope: `feat(backend): …`, `fix(dashboard): …`, `chore(repo): …`, `docs: …`.
 - NEVER commit `node_modules`, `dist`, `.next`, `src/generated`, `.env` files or credentials.
 - NEVER bypass a hook (`--no-verify`).
 
@@ -64,8 +71,8 @@ From the root, run and report the real output of:
 1. `npm run build`
 2. `npm run lint`
 3. `npm run typecheck`
-4. `npm test` and, when the API or database changed, `npm run test:e2e` (with `npm run db:up`)
+4. `npm test` and, when the backend or database changed, `npm run test:e2e` (with `npm run db:up`)
 5. `npm run spellcheck`
-6. The workspace's own definition of done (its `AGENTS.md`).
+6. The app's own definition of done (its `AGENTS.md`).
 
 If a check could not be run, say so. NEVER report it as passed.
