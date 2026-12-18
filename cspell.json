@@ -2,27 +2,37 @@
   "$schema": "https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json",
   "version": "0.2",
   "language": "en-US",
-  "files": ["**/*.md"],
+  "files": [
+    "**/*.md"
+  ],
   "ignorePaths": [
     "doodle-dough/**",
     "**/node_modules/**",
     "**/dist/**",
     "**/.next/**",
-    
     "**/src/generated/**",
     "**/prisma/migrations/**",
     "package-lock.json"
   ],
   "words": [
+    "astryx",
+    "astryxdesign",
+    "atmeta",
     "bullmq",
     "bursty",
     "dbgenerated",
+    "econnrefused",
+    "etimedout",
     "frameguard",
     "hsts",
     "oneline",
     "pgbouncer",
     "pooler",
+    "referer",
+    "stylex",
+    "stylexjs",
     "timestamptz",
+    "topbar",
     "unvalidated",
     "uuidv"
   ]
