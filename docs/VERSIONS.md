@@ -26,8 +26,18 @@ Checked on 2026-12-17. Update this file in the same commit as any version change
 | `typescript` | 6.0.3 / 5.9.3 | backend / dashboard | TypeScript 7 is out; upgrade per workspace once Nest and Next support it |
 | `vitest` | 4.1.12 | `backend` | Vitest 5 is out; Nest scaffolds 4 |
 | `oxlint` | 1.98.0 | `backend`, `dashboard` | |
-| `zod` | 4.6.7 | `backend` | |
+| `zod` | 4.6.7 | `backend`, `dashboard` | Form and API validation schemas |
 | `cspell` | 10.7.0 | root | |
+| `@nestjs/jwt` | 12.0.5 | `backend` | Access, signup and reset tokens |
+| `@nestjs/throttler` | 6.8.0 | `backend` | Rate limiting |
+| `argon2` | 0.45.3 | `backend` | Password hashing (Argon2id) |
+| `class-validator` / `class-transformer` | 0.15.1 / 0.5.1 | `backend` | DTO validation for `ValidationPipe` |
+| `cookie-parser` | 1.4.7 | `backend` | Reads the refresh-token cookie |
+| `tsx` | 4.x | `backend` (dev) | Runs `prisma/seed.ts` |
+| `@astryxdesign/core`, `theme-neutral`, `cli` | 0.7.27 | `dashboard` | Design system (MIT, Meta). Pre-1.0: run `astryx upgrade` after a bump |
+| `@stylexjs/stylex` | 0.19.2 | `dashboard` | Peer dependency of Astryx |
+| `@tanstack/react-query` | 5.108.8 | `dashboard` | Server query cache, loading/error state, and mutations |
+| `zustand` | 5.1.0 | `dashboard` | In-memory auth state |
 
 ## Known upgrade candidates
 
