@@ -35,7 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-astryx-theme="track"
       className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="bg-body text-primary min-h-dvh">
+      <body className="bg-body text-primary min-h-dvh antialiased">
         <Providers>{children}</Providers>
       </body>
     </html>
