@@ -150,9 +150,12 @@ await app.listen(config.get<number>('PORT') ?? 3000);
 - Plain objects are not filtered by `@Exclude()` on an entity class unless converted to that class.
 - `BigInt` and `Decimal` values are converted to strings in the response DTO (see `DATABASE.md`).
 
-**Errors**
-- Services throw domain errors or `HttpException` subclasses; a global filter maps database errors (unique violation → 409, missing row → 404).
-- NEVER expose stack traces, SQL or internal messages to clients.
+**Responses and errors** (the full contract is [docs/API_CONVENTIONS.md](../docs/API_CONVENTIONS.md); code in `src/common/`)
+- Every success is wrapped by `EnvelopeInterceptor` as `{ success, statusCode, statusName, message, data, meta? }`. Set the sentence a person will see with `@ResponseMessage('…')`. Lists return `PaginatedResult`.
+- Every error leaves through `AllExceptionsFilter` as `{ success: false, statusCode, statusName, code, message, details, requestId, timestamp, path }`.
+- A client-visible error is `throw new ApiException('CODE')` with a code from the catalog (`common/errors/*.codes.ts`). NEVER throw a bare `Error` or an `HttpException` with free text for these. A new code needs a status, a message that ends in a period, a line in `error-catalog.ts`, and `npm run docs:errors`.
+- Database, driver, body-parser and routing errors are mapped in `common/errors/error-mapper.ts`; a stopped database is `503 SERVICE_UNAVAILABLE`. Add a row there (and a test) for any new infrastructure error.
+- NEVER expose stack traces, SQL, hosts, ports or internal messages to clients. The real cause goes to the log with the `requestId`.
 - NEVER catch and discard an error.
 
 **API docs**
@@ -163,19 +166,15 @@ await app.listen(config.get<number>('PORT') ?? 3000);
 
 ## 6. Security
 
-**Authentication:** default to `@nestjs/authentication` (sessions, access and refresh tokens, MFA, OpenID Connect, API keys, passkeys).
-- Register with `AuthenticationModule.forRootAsync(...)` when options come from config.
-- It registers its own global guard: every route needs a signed-in user (401 otherwise) unless marked `@Public()`. Do not write a second auth guard, and do not add `@UseGuards(...)` for authentication on routes.
-- Read the user with `@CurrentUser()` (or `@CurrentUser('id')`); the session with `@CurrentSession()`.
-- Use its `PasswordHasher` (scrypt, OWASP parameters): `hash()`, `verify()`, `needsRehash()`.
-- Production needs database stores for its state (see `DATABASE.md` section 9) and `NODE_ENV=production`; it refuses to start with in-memory sessions.
-- Session cookies: keep `app.enableCsrfProtection()` on, with the same `trustedOrigins`.
-- Existing projects on Passport with `@nestjs/jwt` stay on it unless asked to migrate. Then protect routes globally with `APP_GUARD` and an explicit `@Public()` opt-out.
+**Authentication** (project decision, 2026-12-17: the doodle-dough flow with `@nestjs/jwt` and argon2; do not add `@nestjs/authentication`, `@nestjs/authorization` or Passport)
+- `JwtAuthGuard` is a global `APP_GUARD` (in `AuthModule`): every route needs a valid access token and a live session unless marked `@Public()`. Do not write a second auth guard or add `@UseGuards(...)` for authentication.
+- Access token: 15-minute HS256 JWT sent as `Authorization: Bearer`. Refresh token: opaque, stored as SHA-256, rotated on every use, sent as an HttpOnly cookie (web) or `X-Refresh-Token` (mobile).
+- Read the caller with `@CurrentUser()`. Hash and verify passwords only through `PasswordHashService` (Argon2id).
+- Admins and staff sign in and recover by email; customers sign up, sign in and recover by phone. One-time codes go through `OtpService`.
+- Throw `ApiException` (`common/errors/api-exception.ts`) for errors a client must tell apart; add new codes to the catalog (see "Responses and errors" in section 5).
 
-**Authorization:** default to `@nestjs/authorization` policies with `@Can()`.
-- Module order in `AppModule.imports`: `AuthenticationModule` → `AuthorizationModule.forRoot()` → feature modules. Global guards run in module scan order; reversed, every check sees a guest.
-- It **denies by default**: every handler MUST declare `@Can(Policy, 'ability')`, `@Can.Anyone()` (the service decides), or `@Public()`. A new route with none of these returns 403.
-- Authentication runs before `@Can()` because of the module order, not because of `@Can()`. Do not add `@UseGuards()` for either on routes. Any other authentication guard MUST be an `APP_GUARD` (not `app.useGlobalGuards()`) so it runs before the authorization guard.
+**Authorization**
+- `@RequirePermissions('resource:action')`, enforced by the global `PermissionsGuard`. The `ADMIN` role has every permission.
 - Check record ownership in the service, after loading the record, so HTTP, queues and other callers share the check.
 - NEVER cache by URL a response that depends on who is asking.
 
@@ -275,10 +274,10 @@ Run the project's own scripts and report the real output.
 4. The app starts, with no route conflict warnings.
 5. New providers and controllers are registered in their module.
 6. Every input is validated; no private field is returned.
-7. Every new route has `@Can(...)`, `@Can.Anyone()` or an intentional `@Public()`.
+7. Every new route is either protected (the default, plus `@RequirePermissions()` where needed) or intentionally `@Public()`.
 8. Swagger is not publicly reachable in production.
 9. Database changes meet the definition of done in `DATABASE.md`.
-10. `.env.example` and API docs are updated.
+10. `.env.example` and API docs are updated (`docs/API_CONVENTIONS.md`, and `npm run docs:errors` after a catalog change).
 11. Spell check passes: `npm run spellcheck` (repo root). Fix real typos; add a correct technical term (package, SQL keyword, identifier) to `words` in `cspell.json`, never a misspelling. US English.
 
 If a check could not be run, say so. NEVER report it as passed.

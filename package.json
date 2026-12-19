@@ -40,7 +40,9 @@
     "db:generate": "npm run db:generate --workspace=backend --",
     "db:migrate": "npm run db:migrate --workspace=backend --",
     "db:deploy": "npm run db:deploy --workspace=backend --",
-    "db:studio": "npm run db:studio --workspace=backend --"
+    "db:studio": "npm run db:studio --workspace=backend --",
+    "db:seed": "npm run db:seed --workspace=backend --",
+    "docs:errors": "npm run docs:errors --workspace=backend --"
   },
   "devDependencies": {
     "cspell": "^10.7.0"

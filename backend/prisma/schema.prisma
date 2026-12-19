@@ -1,4 +1,4 @@
-// Rules: packages/database/AGENTS.md. Read them before changing this file.
+// Rules: backend/DATABASE.md. Read them before changing this file.
 
 generator client {
   provider     = "prisma-client"
@@ -10,4 +10,100 @@ datasource db {
   provider = "postgresql" // URLs live in prisma.config.ts, not here (Prisma 7)
 }
 
-// Models go below. Every DateTime uses @db.Timestamptz(3); IDs default to uuidv7().
+// Role keys: ADMIN (superuser), STAFF (dashboard user), CUSTOMER (mobile app user).
+// Email login is for every role except CUSTOMER; customers log in with their phone.
+model Role {
+  id          String   @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  key         String   @unique
+  name        String
+  isSystem    Boolean  @default(false) @map("is_system")
+  permissions String[] @default([])
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  users User[]
+
+  @@map("roles")
+}
+
+model User {
+  id                  String    @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  // Customers: phone (E.164, +977...). Admins and staff: email (stored lower-case).
+  phone               String?   @unique
+  email               String?   @unique
+  passwordHash        String    @map("password_hash")
+  name                String
+  roleId              String    @map("role_id") @db.Uuid
+  isActive            Boolean   @default(true) @map("is_active")
+  // Bumped on password reset/change and logout-all: every access token issued before is rejected.
+  tokenVersion        Int       @default(0) @map("token_version")
+  failedLoginAttempts Int       @default(0) @map("failed_login_attempts")
+  lockUntil           DateTime? @map("lock_until") @db.Timestamptz(3)
+  phoneVerifiedAt     DateTime? @map("phone_verified_at") @db.Timestamptz(3)
+  createdAt           DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt           DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  role        Role         @relation(fields: [roleId], references: [id], onDelete: Restrict)
+  sessions    Session[]
+  otpRequests OtpRequest[]
+
+  @@index([roleId])
+  @@map("users")
+}
+
+// One row per signed-in device. The refresh token is `<sessionId>.<secret>`; only its SHA-256 is stored.
+model Session {
+  id              String    @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  userId          String    @map("user_id") @db.Uuid
+  refreshHash     String    @unique @map("refresh_hash")
+  // The token rotated away last time: replayed within the grace window it is tolerated,
+  // replayed later it means theft and revokes every session of the user.
+  prevRefreshHash String?   @map("prev_refresh_hash")
+  rotatedAt       DateTime? @map("rotated_at") @db.Timestamptz(3)
+  lastUsedAt      DateTime? @map("last_used_at") @db.Timestamptz(3)
+  revokedAt       DateTime? @map("revoked_at") @db.Timestamptz(3)
+  expiresAt       DateTime  @map("expires_at") @db.Timestamptz(3)
+  ip              String?
+  userAgent       String?   @map("user_agent")
+  deviceName      String?   @map("device_name")
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([prevRefreshHash])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+enum OtpPurpose {
+  SIGNUP
+  RESET_PASSWORD
+
+  @@map("otp_purpose")
+}
+
+// One-time codes for customer signup (SMS) and password reset (SMS for customers, email for admins).
+model OtpRequest {
+  id          String     @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  // Normalized phone (+977...) or lower-case email.
+  target      String
+  purpose     OtpPurpose
+  // HMAC-SHA256 of the 6-digit code with OTP_HMAC_SECRET. Never the code itself.
+  codeHash    String     @map("code_hash")
+  expiresAt   DateTime   @map("expires_at") @db.Timestamptz(3)
+  attempts    Int        @default(0)
+  maxAttempts Int        @default(5) @map("max_attempts")
+  verifiedAt  DateTime?  @map("verified_at") @db.Timestamptz(3)
+  consumedAt  DateTime?  @map("consumed_at") @db.Timestamptz(3)
+  userId      String?    @map("user_id") @db.Uuid
+  ip          String?
+  createdAt   DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([target, purpose, createdAt])
+  @@index([ip, createdAt])
+  @@index([userId])
+  @@map("otp_requests")
+}

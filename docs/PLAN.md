@@ -5,6 +5,22 @@
 
 ---
 
+## 0. Status and decisions (2026-12-17)
+
+Auth and the first dashboard are implemented. Where this section and the older text below disagree, this section is correct.
+
+- **Responses and errors follow doodle-dough's shapes**, not the `{ data, message }` and `{ error, message }` written in section 2. The contract is in [API_CONVENTIONS.md](API_CONVENTIONS.md).
+- **Auth follows doodle-dough**: `@nestjs/jwt` with a custom global guard, and Argon2id instead of bcrypt.
+- **Password recovery uses a 6-digit code** (request, verify, reset) instead of an email link. There is no `PasswordResetToken` table; codes live in `otp_requests`.
+- **Customer signup is implemented**, not stubbed with 501.
+- **Roles are a table** (`ADMIN`, `STAFF`, `CUSTOMER`) with a `permissions` array, instead of an enum.
+- **Astryx is on npm** and the dashboard uses it directly. Section 8's Tailwind look-alike is not needed.
+- **The dashboard calls the API through a Next.js rewrite** (`/api/v1/*`), so the refresh cookie is first-party.
+- **Refresh tokens last 30 days**, as in doodle-dough.
+- **Not built yet**: a real SMS gateway and SMTP provider (codes are printed to the backend log, and the backend refuses to start in production until one is added), Swagger, staff management screens.
+
+---
+
 ## 1. What we are building
 
 **Track** is an admin dashboard backed by a NestJS 12 API and a Next.js 16 frontend.
@@ -14,7 +30,7 @@ app (or any other client) in the future without requiring backend changes. Every
 endpoint works over plain HTTP + JSON with a Bearer token. No web-only assumptions are baked
 into the API layer.
 
-The dashboard consumes the same API a mobile app would. The only web-specific behaviour is the
+The dashboard consumes the same API a mobile app would. The only web-specific behavior is the
 `HttpOnly` refresh-token cookie, which is an optional convenience — mobile clients use the
 `refreshToken` field in the JSON response body instead and store it themselves (Keychain / Keystore).
 Both paths are supported from day one.
@@ -32,9 +48,9 @@ These rules apply to every endpoint, forever.
 | Refresh token (web) | Also set as `HttpOnly; SameSite=Lax` cookie on `/api/v1/auth` paths — dashboard reads from cookie automatically. |
 | Refresh token (mobile) | Also returned in the JSON body as `refreshToken`. Mobile stores it in Keychain/Keystore and sends it in the `X-Refresh-Token` header on `POST /api/v1/auth/refresh`. |
 | Versioning | URI versioning: `/api/v1/…`. Never break `v1`; add `v2` when a breaking change is needed. |
-| Errors | Uniform envelope: `{ "error": "ERROR_CODE", "message": "…" }`. Codes are stable strings, never raw messages. |
+| Errors | Uniform envelope with a stable `code`, a `message` for people, `details.fields` for forms and a `requestId` (see [API_CONVENTIONS.md](API_CONVENTIONS.md)). |
 | Pagination | Cursor-based for all lists. `{ data: [], nextCursor, total }`. |
-| Response envelope | `{ "data": …, "message": "…" }` for success. |
+| Response envelope | `{ success, statusCode, statusName, message, data, meta? }` for success (see [API_CONVENTIONS.md](API_CONVENTIONS.md)). |
 | CORS | Explicit allow-list. Dashboard origin in CORS + CSRF trusted origins. Mobile apps are not browsers and need neither. |
 | Swagger | Auto-generated at `/api` (dev only). One source of truth for mobile and web teams. |
 

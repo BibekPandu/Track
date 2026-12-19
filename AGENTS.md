@@ -17,7 +17,7 @@ Track/
 ├── backend/        NestJS 12 API, port 3000. Prisma schema + migrations in backend/prisma
 ├── dashboard/      Next.js 16 dashboard, port 3001
 ├── docker/         compose.yml: local PostgreSQL 19 (host port 5433)
-├── docs/           VERSIONS.md
+├── docs/           VERSIONS.md, API_CONVENTIONS.md, ERROR_CODES.md (generated), PLAN.md
 └── package.json    npm workspaces + scripts that run the apps (no app code here)
 ```
 
@@ -49,11 +49,13 @@ Track/
 | `npm run lint`, `npm run typecheck` | oxlint, TypeScript, both apps |
 | `npm test`, `npm run test:e2e` | Backend unit tests; backend e2e tests (need `npm run db:up`) |
 | `npm run db:generate`, `npm run db:migrate -- --name <change>`, `npm run db:deploy`, `npm run db:studio` | Prisma, run inside `backend/` |
+| `npm run db:seed` | Create the roles and the first admin from `ADMIN_*` in `backend/.env` (safe to re-run) |
+| `npm run docs:errors` | Regenerate `docs/ERROR_CODES.md` from the error catalog (a test fails if it is stale) |
 | `npm run spellcheck` | cspell on all Markdown |
 
 ## 4. Environment
 
-- `backend/.env` (`DATABASE_URL`, `DIRECT_URL`, `PORT`) and `dashboard/.env.local` (`NEXT_PUBLIC_API_URL`), each created from its `.env.example`.
+- `backend/.env` (database URLs, auth secrets, seed admin) and `dashboard/.env.local` (`API_PROXY_TARGET`), each created from its `.env.example`.
 - NEVER commit a `.env` file. Keep every `.env.example` current when adding a variable.
 - `NEXT_PUBLIC_*` variables are sent to the browser: NEVER put a secret in one.
 
