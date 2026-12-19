@@ -1,6 +1,14 @@
 /** Dashboard route paths: never hard-code these in components or hooks. */
 export const PATHS = {
   HOME: "/",
+  LIVE_MAP: "/live-map",
+  TRAIL_PATHS: "/paths",
+  RECORDINGS: "/recordings",
+  REVIEW_QUEUE: "/review-queue",
+  CONTRIBUTORS: "/contributors",
+  REGIONS: "/regions",
+  EXPORTS: "/exports",
+  SETTINGS: "/settings",
   ACCOUNT: "/account",
   LOGIN: "/login",
   FORGOT_PASSWORD: "/forgot-password",
