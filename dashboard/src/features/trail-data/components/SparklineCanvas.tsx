@@ -2,7 +2,6 @@
 
 import { useTheme } from "@astryxdesign/core/theme";
 import { useEffect, useRef } from "react";
-import { useThemeMode } from "@/providers";
 import type { KpiTone } from "../types/trail-data.types";
 
 export interface SparklineCanvasProps {
@@ -24,7 +23,6 @@ export function SparklineCanvas({
 }: SparklineCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { token } = useTheme();
-  const { mode } = useThemeMode();
 
   const strokeColor = token(TONE_TOKEN[tone]);
 
@@ -89,7 +87,7 @@ export function SparklineCanvas({
     const observer = new ResizeObserver(draw);
     observer.observe(canvas);
     return () => observer.disconnect();
-  }, [values, strokeColor, mode]);
+  }, [values, strokeColor]);
 
   return (
     <canvas

@@ -2,7 +2,6 @@
 
 import { useTheme } from "@astryxdesign/core/theme";
 import { useEffect, useRef, useState } from "react";
-import { useThemeMode } from "@/providers";
 import type { WeeklyMappedPoint } from "../types/trail-data.types";
 
 export interface WeeklyBarsCanvasProps {
@@ -51,7 +50,6 @@ export function WeeklyBarsCanvas({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const { token } = useTheme();
-  const { mode } = useThemeMode();
 
   const barDefaultColor = token("--color-data-shamrock-3");
   const barHighlightColor = token("--color-accent");
@@ -139,7 +137,6 @@ export function WeeklyBarsCanvas({
     textPrimary,
     textSecondary,
     borderColor,
-    mode,
   ]);
 
   const handleMouseMove = (event: React.MouseEvent<HTMLCanvasElement>) => {

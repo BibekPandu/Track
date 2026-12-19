@@ -1,13 +1,11 @@
 "use client";
 
 import { Button } from "@astryxdesign/core/Button";
-import { Card } from "@astryxdesign/core/Card";
 import { HStack } from "@astryxdesign/core/HStack";
 import { Text } from "@astryxdesign/core/Text";
 import { useTheme } from "@astryxdesign/core/theme";
 import { VStack } from "@astryxdesign/core/VStack";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useThemeMode } from "@/providers";
 import {
   OPTION1_WORLD_HEIGHT,
   OPTION1_WORLD_WIDTH,
@@ -102,7 +100,6 @@ function LegendSwatchCanvas({
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { token } = useTheme();
-  const { mode } = useThemeMode();
 
   const approvedColor = token("--color-data-categorical-green");
   const pendingColor = token("--color-warning");
@@ -138,7 +135,7 @@ function LegendSwatchCanvas({
     ctx.moveTo(2, 4);
     ctx.lineTo(22, 4);
     ctx.stroke();
-  }, [variant, approvedColor, pendingColor, selectedColor, mode]);
+  }, [variant, approvedColor, pendingColor, selectedColor]);
 
   return (
     <canvas
@@ -162,7 +159,6 @@ export function NetworkMapCanvas({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [zoom, setZoom] = useState(1);
   const { token } = useTheme();
-  const { mode } = useThemeMode();
 
   const terrainColor = token("--color-data-shamrock-1");
   const contourColor = token("--color-data-shamrock-2");
@@ -359,7 +355,6 @@ export function NetworkMapCanvas({
     rejectedColor,
     selectedColor,
     surfaceColor,
-    mode,
   ]);
 
   const handleCanvasClick = (event: React.MouseEvent<HTMLCanvasElement>) => {
@@ -415,7 +410,7 @@ export function NetworkMapCanvas({
     : "No path selected";
 
   return (
-    <VStack className="relative w-full overflow-hidden rounded-element">
+    <div className="relative w-full overflow-hidden rounded-2xl bg-[#EBF5EE] ring-1 ring-[#8EB69B]/25">
       <canvas
         ref={canvasRef}
         width={OPTION1_WORLD_WIDTH}
@@ -423,56 +418,58 @@ export function NetworkMapCanvas({
         onClick={handleCanvasClick}
         className={
           height === "lg"
-            ? "block h-112 w-full cursor-pointer"
-            : "block h-85 w-full cursor-pointer"
+            ? "block h-[420px] w-full cursor-pointer object-cover"
+            : "block h-[340px] w-full cursor-pointer object-cover"
         }
         role="img"
         aria-label={ariaLabel}
       />
 
-      <VStack className="pointer-events-none absolute bottom-4 left-4 z-10">
-        <Card padding={3} elevation="low">
-          <VStack gap={1.5}>
-            <HStack gap={2} vAlign="center">
-              <LegendSwatchCanvas variant="approved" />
-              <Text type="supporting">Approved path</Text>
-            </HStack>
-            <HStack gap={2} vAlign="center">
-              <LegendSwatchCanvas variant="pending" />
-              <Text type="supporting">Waiting for review</Text>
-            </HStack>
-            <HStack gap={2} vAlign="center">
-              <LegendSwatchCanvas variant="selected" />
-              <Text type="supporting" weight="medium">
-                {selectedLegendText}
-              </Text>
-            </HStack>
-          </VStack>
-        </Card>
-      </VStack>
+      <div className="pointer-events-none absolute bottom-3 left-3 z-10 rounded-xl bg-white/95 px-3.5 py-2.5 shadow-[0_8px_20px_-6px_rgba(5,31,32,0.16)] backdrop-blur-sm">
+        <VStack gap={1.5}>
+          <HStack gap={2} vAlign="center">
+            <LegendSwatchCanvas variant="approved" />
+            <Text type="supporting" className="text-[0.75rem] text-[#051F20]">
+              Approved path
+            </Text>
+          </HStack>
+          <HStack gap={2} vAlign="center">
+            <LegendSwatchCanvas variant="pending" />
+            <Text type="supporting" className="text-[0.75rem] text-[#051F20]">
+              Waiting for review
+            </Text>
+          </HStack>
+          <HStack gap={2} vAlign="center">
+            <LegendSwatchCanvas variant="selected" />
+            <Text type="supporting" weight="semibold" className="text-[0.75rem] text-[#051F20]">
+              {selectedLegendText}
+            </Text>
+          </HStack>
+        </VStack>
+      </div>
 
-      <VStack gap={1} className="absolute top-4 right-4 z-10">
+      <div className="absolute top-3 right-3 z-10 flex flex-col gap-1.5">
         <Button
           variant="secondary"
           size="sm"
-          elevation="low"
           label="Zoom in"
           isDisabled={zoom >= 2}
           onClick={handleZoomIn}
+          className="h-8 w-8 rounded-lg border-0 bg-white/95 p-0 text-[#051F20] shadow-[0_4px_12px_-4px_rgba(5,31,32,0.2)] hover:bg-white"
         >
           +
         </Button>
         <Button
           variant="secondary"
           size="sm"
-          elevation="low"
           label="Zoom out"
           isDisabled={zoom <= 0.85}
           onClick={handleZoomOut}
+          className="h-8 w-8 rounded-lg border-0 bg-white/95 p-0 text-[#051F20] shadow-[0_4px_12px_-4px_rgba(5,31,32,0.2)] hover:bg-white"
         >
           −
         </Button>
-      </VStack>
-    </VStack>
+      </div>
+    </div>
   );
 }
