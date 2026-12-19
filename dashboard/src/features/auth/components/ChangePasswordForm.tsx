@@ -7,20 +7,26 @@ import { VStack } from "@astryxdesign/core/VStack";
 import { FormField } from "@/components/shared";
 import { useChangePassword } from "../hooks/useChangePassword";
 
-export function ChangePasswordForm() {
+export function ChangePasswordForm({ showHeader = true }: { showHeader?: boolean }) {
   const { values, errors, setField, onSubmit, isPending } = useChangePassword();
 
   return (
     <form onSubmit={onSubmit} noValidate>
       <VStack gap={4}>
-        <VStack gap={1}>
-          <Heading level={3} accessibilityLevel={2}>
-            Change password
-          </Heading>
-          <Text size="sm" color="secondary">
-            You will be signed out on all devices and asked to sign in again.
+        {showHeader ? (
+          <VStack gap={1}>
+            <Heading level={3} accessibilityLevel={2}>
+              Change password
+            </Heading>
+            <Text size="sm" color="secondary">
+              You will be signed out on all devices and asked to sign in again.
+            </Text>
+          </VStack>
+        ) : (
+          <Text type="supporting" color="secondary">
+            Updating your password signs out active sessions on all devices.
           </Text>
-        </VStack>
+        )}
 
         <FormField
           label="Current password"
