@@ -213,38 +213,48 @@ function AccountIcon() {
     })]
   });
 }
-function SunIcon() {
+function MailIcon() {
   return /*#__PURE__*/_jsxs("svg", {
     ...svgProps,
-    children: [/*#__PURE__*/_jsx("circle", {
-      cx: "12",
-      cy: "12",
-      r: "4"
+    children: [/*#__PURE__*/_jsx("rect", {
+      x: "3",
+      y: "5",
+      width: "18",
+      height: "14",
+      rx: "2"
     }), /*#__PURE__*/_jsx("path", {
-      d: "M12 2V4"
-    }), /*#__PURE__*/_jsx("path", {
-      d: "M12 20V22"
-    }), /*#__PURE__*/_jsx("path", {
-      d: "M4.93 4.93L6.34 6.34"
-    }), /*#__PURE__*/_jsx("path", {
-      d: "M17.66 17.66L19.07 19.07"
-    }), /*#__PURE__*/_jsx("path", {
-      d: "M2 12H4"
-    }), /*#__PURE__*/_jsx("path", {
-      d: "M20 12H22"
-    }), /*#__PURE__*/_jsx("path", {
-      d: "M6.34 17.66L4.93 19.07"
-    }), /*#__PURE__*/_jsx("path", {
-      d: "M19.07 4.93L17.66 6.34"
+      d: "M3 7L12 13L21 7"
     })]
   });
 }
-function MoonIcon() {
-  return /*#__PURE__*/_jsx("svg", {
+function LockIcon() {
+  return /*#__PURE__*/_jsxs("svg", {
     ...svgProps,
-    children: /*#__PURE__*/_jsx("path", {
-      d: "M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5A8.5 8.5 0 1 0 20.5 14.5Z"
-    })
+    children: [/*#__PURE__*/_jsx("rect", {
+      x: "5",
+      y: "11",
+      width: "14",
+      height: "10",
+      rx: "2"
+    }), /*#__PURE__*/_jsx("path", {
+      d: "M8 11V7A4 4 0 0 1 16 7V11"
+    })]
+  });
+}
+function KeyIcon() {
+  return /*#__PURE__*/_jsxs("svg", {
+    ...svgProps,
+    children: [/*#__PURE__*/_jsx("circle", {
+      cx: "8",
+      cy: "15",
+      r: "4"
+    }), /*#__PURE__*/_jsx("path", {
+      d: "M11 12L20 3"
+    }), /*#__PURE__*/_jsx("path", {
+      d: "M17 6L20 9"
+    }), /*#__PURE__*/_jsx("path", {
+      d: "M14.5 8.5L17.5 11.5"
+    })]
   });
 }
 export const trackIconRegistry = {
@@ -259,6 +269,7 @@ export const trackIconRegistry = {
   "track:exports": /*#__PURE__*/_jsx(ExportsIcon, {}),
   "track:settings": /*#__PURE__*/_jsx(SettingsIcon, {}),
   "track:account": /*#__PURE__*/_jsx(AccountIcon, {}),
-  "track:sun": /*#__PURE__*/_jsx(SunIcon, {}),
-  "track:moon": /*#__PURE__*/_jsx(MoonIcon, {})
+  "track:mail": /*#__PURE__*/_jsx(MailIcon, {}),
+  "track:lock": /*#__PURE__*/_jsx(LockIcon, {}),
+  "track:key": /*#__PURE__*/_jsx(KeyIcon, {})
 };

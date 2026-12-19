@@ -127,26 +127,31 @@ function AccountIcon() {
   );
 }
 
-function SunIcon() {
+function MailIcon() {
   return (
     <svg {...svgProps}>
-      <circle cx="12" cy="12" r="4" />
-      <path d="M12 2V4" />
-      <path d="M12 20V22" />
-      <path d="M4.93 4.93L6.34 6.34" />
-      <path d="M17.66 17.66L19.07 19.07" />
-      <path d="M2 12H4" />
-      <path d="M20 12H22" />
-      <path d="M6.34 17.66L4.93 19.07" />
-      <path d="M19.07 4.93L17.66 6.34" />
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="M3 7L12 13L21 7" />
     </svg>
   );
 }
 
-function MoonIcon() {
+function LockIcon() {
   return (
     <svg {...svgProps}>
-      <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5A8.5 8.5 0 1 0 20.5 14.5Z" />
+      <rect x="5" y="11" width="14" height="10" rx="2" />
+      <path d="M8 11V7A4 4 0 0 1 16 7V11" />
+    </svg>
+  );
+}
+
+function KeyIcon() {
+  return (
+    <svg {...svgProps}>
+      <circle cx="8" cy="15" r="4" />
+      <path d="M11 12L20 3" />
+      <path d="M17 6L20 9" />
+      <path d="M14.5 8.5L17.5 11.5" />
     </svg>
   );
 }
@@ -163,8 +168,9 @@ export type TrackIconName =
   | "track:exports"
   | "track:settings"
   | "track:account"
-  | "track:sun"
-  | "track:moon";
+  | "track:mail"
+  | "track:lock"
+  | "track:key";
 
 export const trackIconRegistry: Record<TrackIconName, ReactNode> &
   Partial<Record<NamespacedIconName, ReactNode>> = {
@@ -179,6 +185,7 @@ export const trackIconRegistry: Record<TrackIconName, ReactNode> &
   "track:exports": <ExportsIcon />,
   "track:settings": <SettingsIcon />,
   "track:account": <AccountIcon />,
-  "track:sun": <SunIcon />,
-  "track:moon": <MoonIcon />,
+  "track:mail": <MailIcon />,
+  "track:lock": <LockIcon />,
+  "track:key": <KeyIcon />,
 };
