@@ -2,7 +2,6 @@
 
 import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
-import { Card } from "@astryxdesign/core/Card";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Grid } from "@astryxdesign/core/Grid";
 import { Heading } from "@astryxdesign/core/Heading";
@@ -11,13 +10,18 @@ import { Icon } from "@astryxdesign/core/Icon";
 import { Link } from "@astryxdesign/core/Link";
 import { List, ListItem } from "@astryxdesign/core/List";
 import { ProgressBar } from "@astryxdesign/core/ProgressBar";
-import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
 import { Selector } from "@astryxdesign/core/Selector";
 import { Text } from "@astryxdesign/core/Text";
 import { VStack } from "@astryxdesign/core/VStack";
 import NextLink from "next/link";
 import { useMemo, useState } from "react";
-import { PageContainer, SectionCard } from "@/components/shared";
+import {
+  FilterTabs,
+  HighlightBannerCard,
+  PageContainer,
+  QuickKpiCard,
+  SectionCard,
+} from "@/components/shared";
 import { PATHS } from "@/constants/paths";
 import {
   filterMapSegments,
@@ -144,8 +148,13 @@ export function OverviewView() {
       <HStack gap={5} hAlign="between" vAlign="center" wrap="wrap" width="100%">
         <VStack gap={3} className="min-w-72 flex-[1_1_320px]">
           <VStack gap={1}>
-            <Heading level={1}>{firstName ? `Hi, ${firstName}` : "Overview"}</Heading>
-            <Text type="body" color="secondary">
+            <Heading
+              level={1}
+              className="text-[2rem] leading-[1.12] font-bold tracking-[-0.03em] text-[#051F20] text-balance"
+            >
+              {firstName ? `Hi, ${firstName}` : "Overview"}
+            </Heading>
+            <Text type="body" className="leading-[1.5] text-[#235347]">
               Path network across {activeRegionLabel.toLowerCase()}, {activeTimeframeLabel.toLowerCase()}
             </Text>
           </VStack>
@@ -181,35 +190,21 @@ export function OverviewView() {
         <VStack className="min-w-72 flex-[1.5_1_640px]">
           <Grid columns={{ minWidth: 165, max: 4 }} gap={3}>
             {kpis.map((kpi) => (
-              <Card key={kpi.id} padding={4} height="100%">
-                <VStack gap={2} height="100%" vAlign="between">
-                  <HStack gap={2} hAlign="between" vAlign="center">
-                    <Text type="supporting" color="secondary" weight="medium" maxLines={1}>
-                      {kpi.label}
-                    </Text>
-                    <Icon
-                      icon={KPI_ICON_MAP[kpi.id] ?? "track:overview"}
-                      size="sm"
-                      color="accent"
-                    />
-                  </HStack>
-
-                  <HStack gap={2} hAlign="between" vAlign="end">
-                    <Text type="display-3" weight="bold" hasTabularNumbers>
-                      {kpi.value}
-                    </Text>
-                    <SparklineCanvas
-                      values={kpi.sparkline}
-                      tone={kpi.tone}
-                      ariaLabel={`${kpi.label} trend`}
-                    />
-                  </HStack>
-
-                  <HStack>
-                    <Badge label={kpi.deltaLabel} variant={kpi.tone} />
-                  </HStack>
-                </VStack>
-              </Card>
+              <QuickKpiCard
+                key={kpi.id}
+                label={kpi.label}
+                value={kpi.value}
+                icon={KPI_ICON_MAP[kpi.id] ?? "track:overview"}
+                badgeLabel={kpi.deltaLabel}
+                badgeVariant={kpi.tone}
+                trailing={
+                  <SparklineCanvas
+                    values={kpi.sparkline}
+                    tone={kpi.tone}
+                    ariaLabel={`${kpi.label} trend`}
+                  />
+                }
+              />
             ))}
           </Grid>
         </VStack>
@@ -283,20 +278,12 @@ export function OverviewView() {
             title="Network map"
             fillHeight
             actions={
-              <SegmentedControl
+              <FilterTabs
+                label="Filter network map layers"
+                options={PATH_LAYER_OPTIONS}
                 value={layer}
                 onChange={handleLayerChange}
-                label="Filter network map layers"
-                size="sm"
-              >
-                {PATH_LAYER_OPTIONS.map((opt) => (
-                  <SegmentedControlItem
-                    key={opt.value}
-                    value={opt.value}
-                    label={opt.label}
-                  />
-                ))}
-              </SegmentedControl>
+              />
             }
           >
             <NetworkMapCanvas
@@ -351,26 +338,13 @@ export function OverviewView() {
         </VStack>
 
         <VStack className="min-w-52 flex-[0.65_1_210px]">
-          <Card variant="purple" padding={5} height="100%">
-            <VStack gap={4} height="100%" vAlign="between" hAlign="center">
-              <VStack gap={2} hAlign="center">
-                <Icon icon="track:review-queue" size="lg" color="accent" />
-                <Heading level={2} className="text-center">
-                  47 pending review
-                </Heading>
-                <Text type="supporting" color="secondary" className="text-center">
-                  12 traces older than 3 days across trails and gallies
-                </Text>
-              </VStack>
-
-              <Button
-                as={NextLink}
-                href={PATHS.REVIEW_QUEUE}
-                label="Open queue"
-                variant="primary"
-              />
-            </VStack>
-          </Card>
+          <HighlightBannerCard
+            icon="track:review-queue"
+            title="47 pending review"
+            description="12 traces older than 3 days across trails and gallies"
+            actionLabel="Open queue"
+            actionHref={PATHS.REVIEW_QUEUE}
+          />
         </VStack>
 
         <VStack className="min-w-72 flex-[1_1_320px]">

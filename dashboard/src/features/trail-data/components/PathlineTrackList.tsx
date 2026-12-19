@@ -7,13 +7,12 @@ import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { HStack } from "@astryxdesign/core/HStack";
 import { Link } from "@astryxdesign/core/Link";
 import { ProgressBar } from "@astryxdesign/core/ProgressBar";
-import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
 import { StatusDot } from "@astryxdesign/core/StatusDot";
 import { Text } from "@astryxdesign/core/Text";
 import { VStack } from "@astryxdesign/core/VStack";
 import NextLink from "next/link";
 import { useMemo, useState } from "react";
-import { SectionCard } from "@/components/shared";
+import { FilterTabs, SectionCard } from "@/components/shared";
 import { PATHS } from "@/constants/paths";
 import {
   getQualityBadgeVariant,
@@ -69,17 +68,17 @@ export function PathlineTrackList({
       actions={
         <HStack gap={3} vAlign="center" wrap="wrap">
           {showQualityFilter ? (
-            <SegmentedControl
+            <FilterTabs
+              label="Filter pathline tracks by quality"
+              options={[
+                { value: "all", label: "All" },
+                { value: "High", label: "High" },
+                { value: "Fair", label: "Fair" },
+                { value: "Low", label: "Low" },
+              ]}
               value={qualityFilter}
               onChange={handleQualityChange}
-              label="Filter pathline tracks by quality"
-              size="sm"
-            >
-              <SegmentedControlItem value="all" label="All" />
-              <SegmentedControlItem value="High" label="High" />
-              <SegmentedControlItem value="Fair" label="Fair" />
-              <SegmentedControlItem value="Low" label="Low" />
-            </SegmentedControl>
+            />
           ) : null}
 
           <Link as={NextLink} href={viewAllHref} type="label" weight="semibold">
