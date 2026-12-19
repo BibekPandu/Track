@@ -2,12 +2,12 @@
 
 import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
-import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
 import { Selector } from "@astryxdesign/core/Selector";
 import { Text } from "@astryxdesign/core/Text";
 import NextLink from "next/link";
 import { useMemo, useState } from "react";
 import {
+  FilterTabs,
   FilterToolbar,
   PageContainer,
   PageTitle,
@@ -131,16 +131,12 @@ export function RecordingsView() {
         }}
         filters={
           <>
-            <SegmentedControl
+            <FilterTabs
+              label="Filter recordings by path type"
+              options={PATH_LAYER_OPTIONS}
               value={layer}
               onChange={handleLayerChange}
-              label="Filter recordings by path type"
-              size="sm"
-            >
-              {PATH_LAYER_OPTIONS.map((opt) => (
-                <SegmentedControlItem key={opt.value} value={opt.value} label={opt.label} />
-              ))}
-            </SegmentedControl>
+            />
             <Selector
               label="Filter recordings by region"
               isLabelHidden

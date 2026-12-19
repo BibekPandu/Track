@@ -3,16 +3,14 @@
 import { Button } from "@astryxdesign/core/Button";
 import { Divider } from "@astryxdesign/core/Divider";
 import { HStack } from "@astryxdesign/core/HStack";
-import { Icon } from "@astryxdesign/core/Icon";
 import { NumberInput } from "@astryxdesign/core/NumberInput";
-import { Section } from "@astryxdesign/core/Section";
-import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
 import { Slider } from "@astryxdesign/core/Slider";
 import { Switch } from "@astryxdesign/core/Switch";
 import { Text } from "@astryxdesign/core/Text";
 import { VStack } from "@astryxdesign/core/VStack";
 import { useState } from "react";
 import {
+  FilterTabs,
   PageContainer,
   PageTitle,
   SectionCard,
@@ -25,11 +23,9 @@ import {
   type TrailWorkspaceSettings,
 } from "@/features/trail-data";
 import { useFeedback } from "@/lib/feedback";
-import { type ThemeMode, useThemeMode } from "@/providers";
 
 export function SettingsView() {
   const feedback = useFeedback();
-  const { mode, setMode } = useThemeMode();
   const [settings, setSettings] = useState<TrailWorkspaceSettings>(
     OPTION1_DEFAULT_SETTINGS,
   );
@@ -37,12 +33,6 @@ export function SettingsView() {
   const handleDefaultLayerChange = (value: string) => {
     if (value === "all" || value === "trails" || value === "gallies") {
       setSettings((prev) => ({ ...prev, defaultMapLayer: value satisfies PathLayerFilter }));
-    }
-  };
-
-  const handleModeChange = (value: string) => {
-    if (value === "light" || value === "dark") {
-      setMode(value satisfies ThemeMode);
     }
   };
 
@@ -61,7 +51,7 @@ export function SettingsView() {
     <PageContainer>
       <PageTitle
         title="Settings"
-        subtitle="Quality thresholds, map defaults, and theme"
+        subtitle="Quality thresholds and map defaults"
         actions={
           <HStack gap={2} vAlign="center">
             <Button
@@ -142,68 +132,29 @@ export function SettingsView() {
         secondary={
           <SectionCard
             title="Workspace preferences"
-            subtitle="Default map layer and theme mode"
+            subtitle="Default map layer"
             fillHeight
           >
             <VStack gap={4}>
-              <Section variant="muted" padding={4}>
+              <div className="rounded-xl bg-[#EBF5EE] p-4">
                 <HStack gap={4} hAlign="between" vAlign="center" wrap="wrap">
                   <VStack gap={0.5}>
-                    <Text type="label" weight="semibold">
+                    <Text type="label" weight="semibold" className="text-[#051F20]">
                       Default map layer
                     </Text>
-                    <Text type="supporting" color="secondary">
+                    <Text type="supporting" className="text-[#235347]/85">
                       Initial path category filter applied when opening Overview or Live map.
                     </Text>
                   </VStack>
 
-                  <SegmentedControl
+                  <FilterTabs
+                    label="Default map layer"
+                    options={PATH_LAYER_OPTIONS}
                     value={settings.defaultMapLayer}
                     onChange={handleDefaultLayerChange}
-                    label="Default map layer"
-                    size="sm"
-                  >
-                    {PATH_LAYER_OPTIONS.map((opt) => (
-                      <SegmentedControlItem
-                        key={opt.value}
-                        value={opt.value}
-                        label={opt.label}
-                      />
-                    ))}
-                  </SegmentedControl>
+                  />
                 </HStack>
-              </Section>
-
-              <Section variant="muted" padding={4}>
-                <HStack gap={4} hAlign="between" vAlign="center" wrap="wrap">
-                  <VStack gap={0.5}>
-                    <Text type="label" weight="semibold">
-                      Appearance mode
-                    </Text>
-                    <Text type="supporting" color="secondary">
-                      Light or dark workspace appearance.
-                    </Text>
-                  </VStack>
-
-                  <SegmentedControl
-                    value={mode}
-                    onChange={handleModeChange}
-                    label="Appearance mode"
-                    size="sm"
-                  >
-                    <SegmentedControlItem
-                      value="light"
-                      label="Light"
-                      icon={<Icon icon="track:sun" size="xsm" />}
-                    />
-                    <SegmentedControlItem
-                      value="dark"
-                      label="Dark"
-                      icon={<Icon icon="track:moon" size="xsm" />}
-                    />
-                  </SegmentedControl>
-                </HStack>
-              </Section>
+              </div>
             </VStack>
           </SectionCard>
         }

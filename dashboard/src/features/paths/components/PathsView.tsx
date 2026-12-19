@@ -4,7 +4,6 @@ import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
 import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { HStack } from "@astryxdesign/core/HStack";
-import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
 import { Selector } from "@astryxdesign/core/Selector";
 import { StatusDot } from "@astryxdesign/core/StatusDot";
 import { Table, type TableColumn } from "@astryxdesign/core/Table";
@@ -13,6 +12,7 @@ import { VStack } from "@astryxdesign/core/VStack";
 import NextLink from "next/link";
 import { useMemo, useState } from "react";
 import {
+  FilterTabs,
   FilterToolbar,
   PageContainer,
   PageTitle,
@@ -197,16 +197,12 @@ export function PathsView() {
         }}
         filters={
           <>
-            <SegmentedControl
+            <FilterTabs
+              label="Filter official paths by type"
+              options={PATH_LAYER_OPTIONS}
               value={layer}
               onChange={handleLayerChange}
-              label="Filter official paths by type"
-              size="sm"
-            >
-              {PATH_LAYER_OPTIONS.map((opt) => (
-                <SegmentedControlItem key={opt.value} value={opt.value} label={opt.label} />
-              ))}
-            </SegmentedControl>
+            />
             <Selector
               label="Filter official paths by region"
               isLabelHidden
