@@ -1,11 +1,9 @@
 "use client";
 
-import { Card } from "@astryxdesign/core/Card";
 import { Link } from "@astryxdesign/core/Link";
-import { Heading, Text } from "@astryxdesign/core/Text";
-import { VStack } from "@astryxdesign/core/VStack";
 import NextLink from "next/link";
 import { useEffect } from "react";
+import { AuthCard } from "@/components/shared";
 import { PATHS } from "@/constants/paths";
 import { type RecoveryStep, useRecoveryStore } from "../hooks/recovery-store";
 import { RequestCodeForm, ResetPasswordForm, VerifyCodeForm } from "./forgot-password";
@@ -13,11 +11,11 @@ import { RequestCodeForm, ResetPasswordForm, VerifyCodeForm } from "./forgot-pas
 const COPY: Record<RecoveryStep, { title: string; description: string }> = {
   email: {
     title: "Forgot your password?",
-    description: "Enter your email to get a 6-digit code.",
+    description: "Enter your email address to receive a 6-digit reset code.",
   },
   code: {
     title: "Enter the code",
-    description: "The code expires in 5 minutes.",
+    description: "The verification code expires in 5 minutes.",
   },
   password: {
     title: "Choose a new password",
@@ -25,7 +23,7 @@ const COPY: Record<RecoveryStep, { title: string; description: string }> = {
   },
   done: {
     title: "Password updated",
-    description: "You can now sign in with your new password.",
+    description: "You can now log in with your new password.",
   },
 };
 
@@ -38,27 +36,25 @@ export function ForgotPasswordFlow() {
   const { title, description } = COPY[step];
 
   return (
-    <Card padding={8} width="100%">
-      <VStack gap={4} hAlign="stretch">
-        <VStack gap={1} hAlign="center">
-          <Heading level={2} accessibilityLevel={1}>
-            {title}
-          </Heading>
-          <Text color="secondary" size="sm" justify="center">
-            {description}
-          </Text>
-        </VStack>
-
-        {step === "email" && <RequestCodeForm />}
-        {step === "code" && <VerifyCodeForm />}
-        {step === "password" && <ResetPasswordForm />}
-
-        <VStack hAlign="center">
-          <Link as={NextLink} href={PATHS.LOGIN} type="supporting" onClick={reset}>
-            Back to sign in
-          </Link>
-        </VStack>
-      </VStack>
-    </Card>
+    <AuthCard
+      title={title}
+      description={description}
+      footer={
+        <Link
+          as={NextLink}
+          href={PATHS.LOGIN}
+          type="supporting"
+          weight="semibold"
+          onClick={reset}
+          className="text-[0.8125rem] text-[#163832] underline-offset-4 hover:text-[#051F20] hover:underline"
+        >
+          Back to log in
+        </Link>
+      }
+    >
+      {step === "email" && <RequestCodeForm />}
+      {step === "code" && <VerifyCodeForm />}
+      {step === "password" && <ResetPasswordForm />}
+    </AuthCard>
   );
 }

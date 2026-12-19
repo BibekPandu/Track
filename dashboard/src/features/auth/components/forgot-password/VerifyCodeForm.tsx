@@ -3,7 +3,7 @@
 import { Button } from "@astryxdesign/core/Button";
 import { Link } from "@astryxdesign/core/Link";
 import { VStack } from "@astryxdesign/core/VStack";
-import { FormField } from "@/components/shared";
+import { IconFormField } from "@/components/shared";
 import { useVerifyResetCode } from "../../hooks/useVerifyResetCode";
 
 export function VerifyCodeForm() {
@@ -11,10 +11,10 @@ export function VerifyCodeForm() {
 
   return (
     <form onSubmit={onSubmit} noValidate>
-      <VStack gap={4} hAlign="stretch">
-        <FormField
+      <VStack gap={5} hAlign="stretch">
+        <IconFormField
           label="6-digit code"
-          size="lg"
+          startIcon="track:key"
           inputMode="numeric"
           autoComplete="one-time-code"
           placeholder="123456"
@@ -29,6 +29,7 @@ export function VerifyCodeForm() {
           variant="primary"
           size="lg"
           isLoading={isPending}
+          className="mt-1 min-h-12 rounded-xl font-semibold tracking-[-0.01em] transition-[background-color,transform] duration-150 active:scale-[0.99]"
         />
         <VStack hAlign="center">
           <Link type="supporting" onClick={requestNewCode}>

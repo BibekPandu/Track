@@ -2,7 +2,7 @@
 
 import { Button } from "@astryxdesign/core/Button";
 import { VStack } from "@astryxdesign/core/VStack";
-import { FormField } from "@/components/shared";
+import { IconFormField } from "@/components/shared";
 import { useResetPassword } from "../../hooks/useResetPassword";
 
 export function ResetPasswordForm() {
@@ -10,22 +10,24 @@ export function ResetPasswordForm() {
 
   return (
     <form onSubmit={onSubmit} noValidate>
-      <VStack gap={4} hAlign="stretch">
-        <FormField
+      <VStack gap={5} hAlign="stretch">
+        <IconFormField
           label="New password"
           type="password"
-          size="lg"
+          startIcon="track:lock"
           autoComplete="new-password"
+          placeholder="Enter new password"
           value={values.password}
           onChange={(value) => setField("password", value)}
           error={errors.password}
           isDisabled={isPending}
         />
-        <FormField
+        <IconFormField
           label="Confirm new password"
           type="password"
-          size="lg"
+          startIcon="track:lock"
           autoComplete="new-password"
+          placeholder="Re-enter new password"
           value={values.confirmation}
           onChange={(value) => setField("confirmation", value)}
           error={errors.confirmation}
@@ -37,6 +39,7 @@ export function ResetPasswordForm() {
           variant="primary"
           size="lg"
           isLoading={isPending}
+          className="mt-1 min-h-12 rounded-xl font-semibold tracking-[-0.01em] transition-[background-color,transform] duration-150 active:scale-[0.99]"
         />
       </VStack>
     </form>

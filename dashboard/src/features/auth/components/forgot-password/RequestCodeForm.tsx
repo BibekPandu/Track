@@ -2,7 +2,7 @@
 
 import { Button } from "@astryxdesign/core/Button";
 import { VStack } from "@astryxdesign/core/VStack";
-import { FormField } from "@/components/shared";
+import { IconFormField } from "@/components/shared";
 import { useRequestResetCode } from "../../hooks/useRequestResetCode";
 
 export function RequestCodeForm() {
@@ -10,13 +10,13 @@ export function RequestCodeForm() {
 
   return (
     <form onSubmit={onSubmit} noValidate>
-      <VStack gap={4} hAlign="stretch">
-        <FormField
-          label="Email"
+      <VStack gap={5} hAlign="stretch">
+        <IconFormField
+          label="Email address"
           type="email"
-          size="lg"
+          startIcon="track:mail"
           autoComplete="username"
-          placeholder="you@example.com"
+          placeholder="Enter your email"
           value={values.email}
           onChange={(value) => setField("email", value)}
           error={errors.email}
@@ -28,6 +28,7 @@ export function RequestCodeForm() {
           variant="primary"
           size="lg"
           isLoading={isPending}
+          className="mt-1 min-h-12 rounded-xl font-semibold tracking-[-0.01em] transition-[background-color,transform] duration-150 active:scale-[0.99]"
         />
       </VStack>
     </form>
