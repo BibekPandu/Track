@@ -1,5 +1,3 @@
-import { HStack } from "@astryxdesign/core/HStack";
-import { VStack } from "@astryxdesign/core/VStack";
 import type { ReactNode } from "react";
 
 export type SplitRatio = "1:1" | "2:1" | "1:2";
@@ -10,31 +8,23 @@ export interface SplitLayoutProps {
   secondary: ReactNode;
 }
 
-const RATIO_CLASSES: Record<SplitRatio, { primary: string; secondary: string }> = {
-  "1:1": {
-    primary: "min-w-80 flex-[1_1_420px]",
-    secondary: "min-w-80 flex-[1_1_420px]",
-  },
-  "2:1": {
-    primary: "min-w-80 flex-[2_1_480px]",
-    secondary: "min-w-72 flex-[1_1_320px]",
-  },
-  "1:2": {
-    primary: "min-w-72 flex-[1_1_320px]",
-    secondary: "min-w-80 flex-[2_1_480px]",
-  },
+const RATIO_GRID_CLASSES: Record<SplitRatio, string> = {
+  "1:1": "lg:grid-cols-2",
+  "2:1": "lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]",
+  "1:2": "lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]",
 };
 
 /**
- * Responsive two-pane layout with equal-height stretching on desktop and clean full-width
- * stacking when space narrows (preventing orphan half-width wrapped panels).
+ * Responsive two-pane CSS Grid layout with equal-height stretching on desktop
+ * and strict min-w-0 bounds so child cards never overflow horizontally.
  */
 export function SplitLayout({ ratio = "1:1", primary, secondary }: SplitLayoutProps) {
-  const classes = RATIO_CLASSES[ratio];
   return (
-    <HStack gap={4} vAlign="stretch" wrap="wrap" width="100%">
-      <VStack className={classes.primary}>{primary}</VStack>
-      <VStack className={classes.secondary}>{secondary}</VStack>
-    </HStack>
+    <div
+      className={`grid w-full min-w-0 grid-cols-1 items-stretch gap-5 ${RATIO_GRID_CLASSES[ratio]}`}
+    >
+      <div className="flex min-w-0 flex-col">{primary}</div>
+      <div className="flex min-w-0 flex-col">{secondary}</div>
+    </div>
   );
 }

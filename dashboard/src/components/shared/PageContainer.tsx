@@ -1,4 +1,3 @@
-import { VStack } from "@astryxdesign/core/VStack";
 import type { ReactNode } from "react";
 
 export interface PageContainerProps {
@@ -6,11 +5,17 @@ export interface PageContainerProps {
   maxWidth?: number;
 }
 
-/** Standard outer wrapper for every dashboard view so horizontal bounds and vertical rhythm stay uniform. */
+/**
+ * Standard outer wrapper for every dashboard view.
+ * Enforces explicit vertical rhythm (gap-6) and horizontal containment (min-w-0).
+ */
 export function PageContainer({ children, maxWidth = 1440 }: PageContainerProps) {
   return (
-    <VStack gap={6} width="100%" maxWidth={maxWidth}>
+    <div
+      className="flex w-full min-w-0 flex-col gap-6"
+      style={{ maxWidth }}
+    >
       {children}
-    </VStack>
+    </div>
   );
 }

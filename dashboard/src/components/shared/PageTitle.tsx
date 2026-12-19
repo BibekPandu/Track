@@ -1,7 +1,5 @@
 import { Heading } from "@astryxdesign/core/Heading";
-import { HStack } from "@astryxdesign/core/HStack";
 import { Text } from "@astryxdesign/core/Text";
-import { VStack } from "@astryxdesign/core/VStack";
 import type { ReactNode } from "react";
 
 export interface PageTitleProps {
@@ -23,23 +21,32 @@ export function PageTitle({
   const resolvedSubtitle = subtitle ?? description;
 
   return (
-    <HStack gap={4} hAlign="between" vAlign="center" wrap="wrap">
-      <VStack gap={1}>
-        <HStack gap={2} vAlign="center" wrap="wrap">
-          <Heading level={1}>{title}</Heading>
+    <div className="flex w-full min-w-0 flex-wrap items-center justify-between gap-4 pb-1">
+      <div className="flex min-w-0 flex-col gap-1.5">
+        <div className="flex flex-wrap items-center gap-3">
+          <Heading
+            level={1}
+            className="text-[1.75rem] leading-[1.15] font-bold tracking-[-0.025em] text-[#051F20] text-balance"
+          >
+            {title}
+          </Heading>
           {badge}
-        </HStack>
+        </div>
         {resolvedSubtitle ? (
-          <Text type="body" color="secondary">
+          <Text
+            type="body"
+            className="max-w-[65ch] text-[0.9375rem] leading-[1.5] text-[#235347] text-pretty"
+          >
             {resolvedSubtitle}
           </Text>
         ) : null}
-      </VStack>
+      </div>
+
       {actions ? (
-        <HStack gap={2} vAlign="center" wrap="wrap">
+        <div className="flex shrink-0 flex-wrap items-center gap-2.5">
           {actions}
-        </HStack>
+        </div>
       ) : null}
-    </HStack>
+    </div>
   );
 }
