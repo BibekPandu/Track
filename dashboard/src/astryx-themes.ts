@@ -12,3 +12,7 @@ export const themes = {
 export type ThemeSlug = keyof typeof themes;
 
 export const defaultThemeSlug: keyof typeof themes = "track";
+
+export const themeModes: Partial<Record<keyof typeof themes, 'light' | 'dark'>> = {
+  "track": "light",
+};
