@@ -6,13 +6,10 @@ import { defaultThemeSlug, themes } from "@/astryx-themes";
 import { AuthLoadingScreen, AuthProvider } from "./AuthProvider";
 import { QueryProvider } from "./QueryProvider";
 import { SearchProvider } from "./SearchProvider";
-import { ThemeModeProvider, useThemeMode } from "./ThemeModeProvider";
 
-function ThemedProviders({ children }: { children: ReactNode }) {
-  const { mode } = useThemeMode();
-
+export function Providers({ children }: { children: ReactNode }) {
   return (
-    <Theme theme={themes[defaultThemeSlug]} mode={mode}>
+    <Theme theme={themes[defaultThemeSlug]} mode="light">
       <QueryProvider>
         <SearchProvider>
           <Suspense fallback={<AuthLoadingScreen />}>
@@ -21,13 +18,5 @@ function ThemedProviders({ children }: { children: ReactNode }) {
         </SearchProvider>
       </QueryProvider>
     </Theme>
-  );
-}
-
-export function Providers({ children }: { children: ReactNode }) {
-  return (
-    <ThemeModeProvider>
-      <ThemedProviders>{children}</ThemedProviders>
-    </ThemeModeProvider>
   );
 }
