@@ -7,12 +7,12 @@ import { HStack } from "@astryxdesign/core/HStack";
 import { Icon } from "@astryxdesign/core/Icon";
 import { List, ListItem } from "@astryxdesign/core/List";
 import { ProgressBar } from "@astryxdesign/core/ProgressBar";
-import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
 import { StatusDot } from "@astryxdesign/core/StatusDot";
 import { Text } from "@astryxdesign/core/Text";
 import { VStack } from "@astryxdesign/core/VStack";
 import { useEffect, useMemo, useState } from "react";
 import {
+  FilterTabs,
   FilterToolbar,
   MetricGrid,
   MetricTile,
@@ -241,16 +241,17 @@ export function ReviewQueueView() {
       />
 
       <FilterToolbar
+        compact
         filters={
-          <SegmentedControl
+          <FilterTabs
+            label="Filter review queue items"
+            options={[
+              { value: "all", label: "All queue items" },
+              { value: "pending", label: "Pending only" },
+            ]}
             value={queueFilter}
             onChange={handleFilterChange}
-            label="Filter review queue items"
-            size="sm"
-          >
-            <SegmentedControlItem value="all" label="All queue items" />
-            <SegmentedControlItem value="pending" label="Pending only" />
-          </SegmentedControl>
+          />
         }
         actions={
           <Text type="supporting" color="secondary" hasTabularNumbers>

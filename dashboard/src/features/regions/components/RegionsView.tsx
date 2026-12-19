@@ -5,11 +5,11 @@ import { Button } from "@astryxdesign/core/Button";
 import { Grid } from "@astryxdesign/core/Grid";
 import { HStack } from "@astryxdesign/core/HStack";
 import { ProgressBar } from "@astryxdesign/core/ProgressBar";
-import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
 import { Text } from "@astryxdesign/core/Text";
 import NextLink from "next/link";
 import { useMemo, useState } from "react";
 import {
+  FilterTabs,
   FilterToolbar,
   MetricGrid,
   MetricTile,
@@ -66,26 +66,23 @@ export function RegionsView() {
       />
 
       <FilterToolbar
+        compact
         filters={
-          <SegmentedControl
+          <FilterTabs
+            label="Filter regions by primary path type"
+            options={PATH_LAYER_OPTIONS}
             value={layer}
             onChange={handleLayerChange}
-            label="Filter regions by primary path type"
-            size="sm"
-          >
-            {PATH_LAYER_OPTIONS.map((opt) => (
-              <SegmentedControlItem key={opt.value} value={opt.value} label={opt.label} />
-            ))}
-          </SegmentedControl>
+          />
         }
         actions={
-          <Text type="label" color="secondary">
+          <Text type="supporting" className="text-[0.8125rem] font-medium text-[#235347]">
             {visibleRegions.length} active survey regions · {totals.pendingReviews} traces awaiting review
           </Text>
         }
       />
 
-      <Grid columns={{ minWidth: 340, max: 2 }} gap={4}>
+      <Grid columns={{ minWidth: 340, max: 2 }} gap={5}>
         {visibleRegions.map((region) => (
           <SectionCard
             key={region.id}

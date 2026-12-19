@@ -5,7 +5,6 @@ import { Button } from "@astryxdesign/core/Button";
 import { Heading } from "@astryxdesign/core/Heading";
 import { HStack } from "@astryxdesign/core/HStack";
 import { ProgressBar } from "@astryxdesign/core/ProgressBar";
-import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
 import { Selector } from "@astryxdesign/core/Selector";
 import { StatusDot } from "@astryxdesign/core/StatusDot";
 import { Switch } from "@astryxdesign/core/Switch";
@@ -14,6 +13,7 @@ import { VStack } from "@astryxdesign/core/VStack";
 import NextLink from "next/link";
 import { useMemo, useState } from "react";
 import {
+  FilterTabs,
   FilterToolbar,
   MetricGrid,
   MetricTile,
@@ -134,16 +134,12 @@ export function LiveMapView() {
       <FilterToolbar
         filters={
           <>
-            <SegmentedControl
+            <FilterTabs
+              label="Filter map by path type"
+              options={PATH_LAYER_OPTIONS}
               value={layer}
               onChange={handleLayerChange}
-              label="Filter map by path type"
-              size="sm"
-            >
-              {PATH_LAYER_OPTIONS.map((opt) => (
-                <SegmentedControlItem key={opt.value} value={opt.value} label={opt.label} />
-              ))}
-            </SegmentedControl>
+            />
             <Selector
               label="Filter map by region"
               isLabelHidden
