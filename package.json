@@ -36,7 +36,7 @@
     "lint": "npm run lint --workspace=backend && npm run lint --workspace=dashboard && npm run lint --workspace=mobile",
     "typecheck": "npm run typecheck --workspace=backend && npm run typecheck --workspace=dashboard && npm run typecheck --workspace=mobile",
     "typecheck:mobile": "npm run typecheck --workspace=mobile",
-    "test": "npm run test --workspace=backend",
+    "test": "npm run test --workspace=backend && npm run test --workspace=mobile",
     "test:e2e": "npm run test:e2e --workspace=backend",
     "spellcheck": "cspell \"**/*.md\" --no-progress",
     "db:up": "docker compose -f docker/compose.yml up -d --wait",
