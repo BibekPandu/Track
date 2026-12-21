@@ -25,11 +25,15 @@ Checked on 2026-12-21. Update this file in the same commit as any version change
 | `react-native` | 0.88.2 | `mobile` | Expo SDK 58 compatible version |
 | `react`, `react-dom` | 19.3.0 | `mobile` | Versions selected by the Expo SDK 58 template |
 | `expo-router` | 58.1.1 | `mobile` | File-based navigation |
+| `expo-secure-store` | 58.0.4 | `mobile` | Stores the mobile refresh token in platform-secure storage |
+| `nativewind` | 4.2.7 | `mobile` | Tailwind utility classes for native React Native components |
+| `tailwindcss` | 3.4.19 | `mobile` | NativeWind v4 uses Tailwind CSS 3; dashboard remains on Tailwind 4 |
+| `babel-preset-expo` | 58.0.31 | `mobile` | Explicit Expo preset used by NativeWind's Babel transform |
 | `typescript` | 6.0.3 | `mobile` | Expo template TypeScript configuration |
 | `tailwindcss` | 4.3.3 | `dashboard` | |
 | `prisma`, `@prisma/client`, `@prisma/adapter-pg` | **7.10.1 (exact)** | `backend` | `prisma@latest` is `8.0.0-rc`: NEVER install unpinned |
 | `typescript` | 6.0.3 / 5.9.3 | backend / dashboard | TypeScript 7 is out; upgrade per workspace once Nest and Next support it |
-| `vitest` | 4.1.12 | `backend` | Vitest 5 is out; Nest scaffolds 4 |
+| `vitest` | 4.1.12 | `backend`, `mobile` | Vitest 5 is out; Nest scaffolds 4 |
 | `oxlint` | 1.98.0 | `backend`, `dashboard`, `mobile` | |
 | `zod` | 4.6.7 | `backend`, `dashboard` | Form and API validation schemas |
 | `cspell` | 10.7.0 | root | |

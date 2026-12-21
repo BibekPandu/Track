@@ -25,6 +25,7 @@
     "etimedout",
     "frameguard",
     "hsts",
+    "nativewind",
     "oneline",
     "pgbouncer",
     "pooler",
