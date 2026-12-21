@@ -1,38 +1,21 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Redirect, router } from 'expo-router';
+import { SessionStatusScreen } from '@/features/auth/components/SessionStatusScreen';
+import { useAuth } from '@/lib/auth/AuthProvider';
 
-export default function HomeScreen() {
-  return (
-    <SafeAreaView style={styles.safeArea}>
-      <View style={styles.content}>
-        <Text accessibilityRole="header" style={styles.title}>
-          Track
-        </Text>
-        <Text style={styles.subtitle}>Mobile app foundation</Text>
-      </View>
-    </SafeAreaView>
-  );
+export default function IndexScreen() {
+  const { session, retryRestore } = useAuth();
+
+  if (session.status === 'restoring') {
+    return <SessionStatusScreen loading message="Checking your saved session securely." />;
+  }
+  if (session.status === 'restore-error') {
+    return (
+      <SessionStatusScreen
+        message={session.message}
+        onRetry={retryRestore}
+        onSignIn={() => router.replace('/login')}
+      />
+    );
+  }
+  return <Redirect href={session.status === 'authenticated' ? '/home' : '/login'} />;
 }
-
-const styles = StyleSheet.create({
-  safeArea: {
-    flex: 1,
-    backgroundColor: '#ffffff',
-  },
-  content: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingHorizontal: 24,
-  },
-  title: {
-    color: '#123b32',
-    fontSize: 36,
-    fontWeight: '700',
-  },
-  subtitle: {
-    color: '#55736b',
-    fontSize: 16,
-    marginTop: 8,
-  },
-});
