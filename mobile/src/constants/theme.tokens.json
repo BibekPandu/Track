@@ -1,0 +1,26 @@
+{
+  "light": {
+    "canvas": "#F4F4ED",
+    "surface": "#FFFFFF",
+    "surfaceAlt": "#E8EEE8",
+    "ink": "#17352D",
+    "muted": "#4F685F",
+    "primary": "#18483B",
+    "onPrimary": "#FFFFFF",
+    "border": "#CED9D1",
+    "error": "#8E2D27",
+    "errorSurface": "#FBE9E6"
+  },
+  "dark": {
+    "canvas": "#101A17",
+    "surface": "#1C2924",
+    "surfaceAlt": "#293832",
+    "ink": "#F2F5EF",
+    "muted": "#B9C9C0",
+    "primary": "#B6DDC5",
+    "onPrimary": "#10231B",
+    "border": "#405249",
+    "error": "#FFB8AF",
+    "errorSurface": "#472522"
+  }
+}
