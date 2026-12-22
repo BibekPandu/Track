@@ -1,0 +1,48 @@
+{
+  "title": "Pick a layout for Track's mobile home",
+  "question": "Which home-screen structure best helps you explore and record walking or hiking trails? Each option uses the Track dashboard's green identity, the requested five-part bottom navigation, and honest empty states instead of invented trail data.",
+  "options": [
+    {
+      "id": "action-first",
+      "kind": "assigned",
+      "label": "Start with a walk",
+      "kicker": "THE ROLL",
+      "thesis": "A clear start-recording action leads, with your trail log below.",
+      "palette": ["#EBF5EE", "#051F20", "#163832", "#DAF1DE", "#8EB69B"],
+      "materials": ["pale mint", "path-line illustration"],
+      "viewport": "A short personal greeting, a large recording action, then a truthful empty state for the trail log.",
+      "risk": "Trail discovery is less prominent than recording.",
+      "html": "D:\\Backend\\mobile\\.impeccable\\mocks\\decision\\action-first.html",
+      "htmlFrame": "390x844"
+    },
+    {
+      "id": "map-first",
+      "kind": "dealt",
+      "label": "Explore the map",
+      "thesis": "A trail-map canvas leads, while recording stays one tap away.",
+      "palette": ["#EBF5EE", "#051F20", "#163832", "#DAF1DE", "#8EB69B"],
+      "materials": ["pale mint", "path-line illustration"],
+      "viewport": "A compact Explore header, a large map-shaped empty state, a nearby-path prompt, and the same centered record action.",
+      "risk": "The map remains an honest empty state until trail data is connected.",
+      "html": "D:\\Backend\\mobile\\.impeccable\\mocks\\decision\\map-first.html",
+      "htmlFrame": "390x844"
+    },
+    {
+      "id": "search-first",
+      "kind": "dealt",
+      "label": "Find a trail",
+      "thesis": "Search and trail discovery lead, with recording always in the center.",
+      "palette": ["#EBF5EE", "#051F20", "#163832", "#DAF1DE", "#8EB69B"],
+      "materials": ["pale mint", "path-line illustration"],
+      "viewport": "An Explore title and search field lead into a clear no-trails-yet state, with the requested navigation fixed below.",
+      "risk": "Search cannot show results until a trail catalog is connected.",
+      "html": "D:\\Backend\\mobile\\.impeccable\\mocks\\decision\\search-first.html",
+      "htmlFrame": "390x844"
+    }
+  ],
+  "reroll": true,
+  "buildPath": {
+    "value": "code"
+  },
+  "steer": true
+}
