@@ -19,3 +19,13 @@ export interface RefreshResponse {
   refreshToken?: string;
   expiresIn: number;
 }
+
+export interface SignupTokenResponse {
+  signupToken: string;
+  expiresIn: number;
+}
+
+export interface ResetTokenResponse {
+  resetToken: string;
+  expiresIn: number;
+}
