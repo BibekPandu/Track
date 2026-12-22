@@ -16,6 +16,7 @@ Rules for AI coding agents working anywhere in this repository. **MUST** and **N
 Track/
 ├── backend/        NestJS 12 API, port 3000. Prisma schema + migrations in backend/prisma
 ├── dashboard/      Next.js 16 dashboard, port 3001
+├── mobile/         Expo + React Native customer app (Android and iOS)
 ├── docker/         compose.yml: local PostgreSQL 19 (host port 5433)
 ├── docs/           VERSIONS.md, API_CONVENTIONS.md, ERROR_CODES.md (generated), PLAN.md
 └── package.json    npm workspaces + scripts that run the apps (no app code here)
@@ -25,6 +26,7 @@ Track/
 | --- | --- |
 | `backend/` | [backend/AGENTS.md](backend/AGENTS.md), and for any database work [backend/DATABASE.md](backend/DATABASE.md) |
 | `dashboard/` | [dashboard/AGENTS.md](dashboard/AGENTS.md) |
+| `mobile/` | [mobile/AGENTS.md](mobile/AGENTS.md) |
 
 - Each app's own `package.json` lists the packages that app uses. The root `package.json` lists only repo tools (cspell) and the workspace scripts.
 - PostgreSQL runs in Docker; it has no source folder. Its schema and migrations belong to the backend (`backend/prisma`).
@@ -35,19 +37,19 @@ Track/
 
 ## 2. Tooling
 
-- Package manager: **npm workspaces** (`npm@11.19.1`). NEVER use pnpm, yarn or bun here, and NEVER run `npm install` inside an app folder: install from the root with `npm install <pkg> --workspace=backend` (or `dashboard`). One `package-lock.json` and one `node_modules` at the root.
+- Package manager: **npm workspaces** (`npm@11.19.1`). NEVER use pnpm, yarn or bun here, and NEVER run `npm install` inside an app folder. Install from the root using npm workspaces. One `package-lock.json` and one `node_modules` at the root.
 - Versions: `.nvmrc` / `.node-version` (Node 26.15.0, latest active LTS) and `docs/VERSIONS.md`. Prisma is pinned to exact 7.x versions: `prisma@latest` is the Prisma 8 RC.
 
 ## 3. Commands (repo root)
 
 | Command | Does |
 | --- | --- |
-| `npm install` | Install both apps (also generates the Prisma client) |
+| `npm install` | Install all workspaces (also generates the Prisma client) |
 | `npm run db:up` / `npm run db:down` | Start / stop local PostgreSQL 19 |
-| `npm run dev:backend` / `npm run dev:dashboard` | Run one app in watch mode (use two terminals for both) |
-| `npm run build` | Build backend, then dashboard |
-| `npm run lint`, `npm run typecheck` | oxlint, TypeScript, both apps |
-| `npm test`, `npm run test:e2e` | Backend unit tests; backend e2e tests (need `npm run db:up`) |
+| `npm run dev:backend` / `npm run dev:dashboard` / `npm run dev:mobile` | Run one app in development mode |
+| `npm run build` | Build backend, dashboard, then mobile Android bundle |
+| `npm run lint`, `npm run typecheck` | oxlint and TypeScript checks for all workspaces |
+| `npm test`, `npm run test:e2e` | Backend and mobile unit tests; backend e2e tests (need `npm run db:up`) |
 | `npm run db:generate`, `npm run db:migrate -- --name <change>`, `npm run db:deploy`, `npm run db:studio` | Prisma, run inside `backend/` |
 | `npm run db:seed` | Create the roles and the first admin from `ADMIN_*` in `backend/.env` (safe to re-run) |
 | `npm run docs:errors` | Regenerate `docs/ERROR_CODES.md` from the error catalog (a test fails if it is stale) |
@@ -55,9 +57,9 @@ Track/
 
 ## 4. Environment
 
-- `backend/.env` (database URLs, auth secrets, seed admin) and `dashboard/.env.local` (`API_PROXY_TARGET`), each created from its `.env.example`.
+- `backend/.env` (database URLs, auth secrets, seed admin), `dashboard/.env.local` (`API_PROXY_TARGET`), and `mobile/.env.local` (`EXPO_PUBLIC_API_BASE_URL`), each created from its `.env.example`.
 - NEVER commit a `.env` file. Keep every `.env.example` current when adding a variable.
-- `NEXT_PUBLIC_*` variables are sent to the browser: NEVER put a secret in one.
+- `NEXT_PUBLIC_*` and `EXPO_PUBLIC_*` variables are sent to the client: NEVER put a secret in one.
 
 ## 5. Git
 
