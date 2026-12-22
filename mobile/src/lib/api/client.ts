@@ -1,15 +1,19 @@
 import { ApiError, type ApiFieldError } from './api-error';
+import { showToast } from '@/lib/notifications/toast';
 
 interface ApiRequestOptions {
   method?: 'GET' | 'POST';
   body?: unknown;
   accessToken?: string;
   refreshToken?: string;
+  showSuccessMessage?: boolean;
+  onSuccessMessage?: (message: string) => void;
 }
 
 interface SuccessEnvelope<T> {
   success: true;
   data: T;
+  message?: string;
 }
 
 interface ErrorEnvelope {
@@ -25,7 +29,12 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function isSuccessEnvelope<T>(value: unknown): value is SuccessEnvelope<T> {
-  return isRecord(value) && value.success === true && 'data' in value;
+  return (
+    isRecord(value) &&
+    value.success === true &&
+    'data' in value &&
+    (!('message' in value) || typeof value.message === 'string')
+  );
 }
 
 function isErrorEnvelope(value: unknown): value is ErrorEnvelope {
@@ -122,7 +131,11 @@ export async function apiRequest<T>(
     payload = null;
   }
 
-  if (response.ok && isSuccessEnvelope<T>(payload)) return payload.data;
+  if (response.ok && isSuccessEnvelope<T>(payload)) {
+    if (options.showSuccessMessage && payload.message) showToast(payload.message, 'success');
+    if (payload.message) options.onSuccessMessage?.(payload.message);
+    return payload.data;
+  }
 
   const apiError = isErrorEnvelope(payload)
     ? new ApiError(

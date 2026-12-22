@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ApiError } from './api-error';
 import { apiRequest } from './client';
 import { login } from '../../features/auth/services/auth.service';
+import { subscribeToToasts } from '@/lib/notifications/toast';
 
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -78,6 +79,33 @@ describe('apiRequest', () => {
         headers: expect.objectContaining({ 'X-Refresh-Token': 'refresh-token' }),
       }),
     );
+  });
+
+  it('shows the backend success message only when a screen requests it', async () => {
+    vi.stubEnv('EXPO_PUBLIC_API_BASE_URL', 'http://localhost:3000/api/v1');
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue(
+        new Response(
+          JSON.stringify({
+            success: true,
+            message: 'A verification code has been sent.',
+            data: {},
+          }),
+          { status: 202, headers: { 'Content-Type': 'application/json' } },
+        ),
+      ),
+    );
+    const notifications: string[] = [];
+    const unsubscribe = subscribeToToasts(({ message }) => notifications.push(message));
+
+    await apiRequest('/auth/signup/request-otp', {
+      method: 'POST',
+      showSuccessMessage: true,
+    });
+
+    unsubscribe();
+    expect(notifications).toEqual(['A verification code has been sent.']);
   });
 
   it('preserves the server error code and message', async () => {
